@@ -52,6 +52,6 @@ Dark UI con acento lima, inspirada en dashboards fintech:
 - Commits pequeños, con mensajes en español.
 
 ## Backlog
-- [ ] Desplegar en GitHub Pages y conectar el Apps Script real
+- [x] Desplegar en GitHub Pages y conectar el Apps Script real (publicado bajo el dominio del portfolio, opción A: la URL no es secreta, la protección es el token)
 - [ ] Variación mensual: un ingreso extraordinario aplasta la escala del gráfico (el mock lo reproduce en marzo). Decidir si se limita el eje o se marca como extraordinario
 - [ ] v2: "Añadir snapshot" desde el móvil (solo agregar filas, nunca editar). Requiere repensar la seguridad del endpoint
