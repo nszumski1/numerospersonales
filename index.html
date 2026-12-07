@@ -106,6 +106,8 @@
   .list .main span{font-size:12px;color:var(--text-3)}
   .list .amt{font-size:14px;white-space:nowrap;text-align:right}
   .list .amt span{display:block;font-size:12px;color:var(--text-3)}
+  .extra-swatch{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;vertical-align:-1px;border:1.5px solid var(--accent);
+    background:repeating-linear-gradient(135deg,var(--accent) 0 2px,transparent 2px 5px)}
   .scroll{max-height:340px;overflow:auto;margin-right:-8px;padding-right:8px}
 
   .acc-group{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-3);margin:14px 0 2px}
@@ -117,7 +119,8 @@
   .budget-meta{display:flex;justify-content:space-between;font-size:13px;color:var(--text-2)}
 
   /* Privacy */
-  body.private .money{filter:blur(9px);user-select:none}
+  /* .money = importes; .priv = datos que no son importes pero los delatan (porcentajes, proporciones, notas) */
+  body.private .money,body.private .priv{filter:blur(9px);user-select:none}
 
   /* Setup */
   .setup{max-width:420px;margin:12vh auto 0}
@@ -206,6 +209,10 @@ const LIQ_BANKS = [
   {name:'Santander', keys:['santander']},
   {name:'Wise',      keys:['wise']},
 ];
+// Presupuesto y gastos fijos: fuera de la v1. Poner a true para volver a mostrarlos.
+const SHOW_BUDGET = false;
+// Detección de mes extraordinario (ver model())
+const EXTRA_FACTOR = 4, EXTRA_MIN_EUR = 1000, EXTRA_MIN_MESES = 4;
 const GROUP_COLORS = {'Liquidez':'#C6F432','Inversión':'#7FB52A','Ahorro':'#E9F7C4'};
 
 const ICONS = {
@@ -240,6 +247,11 @@ function model(data){
     const now = new Date(); const cur = now.toISOString().slice(0,7);
     if(monthly[monthly.length-1].mes===cur) monthly[monthly.length-1].parcial = true;
   }
+  // Mes extraordinario (automático): variación > EXTRA_FACTOR × la mediana de |variación| de los meses cerrados.
+  // Se marca con trama, no cuenta en la media y no define la escala del eje.
+  const cerrados = monthly.filter(x=>!x.parcial).map(x=>Math.abs(x.delta)).sort((a,b)=>a-b);
+  const mediana = cerrados.length ? cerrados[Math.floor(cerrados.length/2)] : 0;
+  monthly.forEach(x=>{ x.extra = cerrados.length>=EXTRA_MIN_MESES && Math.abs(x.delta) >= EXTRA_MIN_EUR && Math.abs(x.delta) > EXTRA_FACTOR*mediana; });
   // Movimientos: las notas de una fila explican el cambio hasta la siguiente (igual que en el Sheets)
   const moves = [];
   for(let i=0;i<rows.length-1;i++){
@@ -298,7 +310,7 @@ function renderSetup(msg=''){
 function deltaHtml(cur, ref, label){
   const d = cur-ref, p = ref ? d/ref*100 : 0;
   const cls = d>=0?'up':'down';
-  return `<span class="delta"><span class="${cls}">${d>=0?ICONS.up:ICONS.down}</span><span class="${cls} money num">${fmtSigned(d)}</span><span class="pct-txt">(${pct(p)})</span><span>${label}</span></span>`;
+  return `<span class="delta"><span class="${cls} priv">${d>=0?ICONS.up:ICONS.down}</span><span class="${cls} money num">${fmtSigned(d)}</span><span class="pct-txt priv">(${pct(p)})</span><span>${label}</span></span>`;
 }
 
 function renderDashboard(data){
@@ -364,7 +376,7 @@ function renderDashboard(data){
       <ul class="breakdown">
         ${LIQ_BANKS.map(b=>{ const val=b.keys.reduce((a,k)=>a+v(L,k),0), prev=b.keys.reduce((a,k)=>a+v(R,k),0), sh=groupTotals['Liquidez']?val/groupTotals['Liquidez']*100:0;
           return `<li><span class="bk-name">${b.name}</span><span class="bk-val money num">${fmt(val)}</span>
-            <span class="bk-bar" aria-hidden="true"><i style="width:${sh}%"></i></span>
+            <span class="bk-bar priv" aria-hidden="true"><i style="width:${sh}%"></i></span>
             <span class="bk-d num ${val-prev>=0?'up':'down'}"><span class="money">${fmtSigned(val-prev)}</span></span></li>`}).join('')}
       </ul>
     </article>
@@ -395,13 +407,13 @@ function renderDashboard(data){
     <article class="card">
       <div class="card-head"><h2>Distribución</h2></div>
       <div class="dist">
-        <div class="chart-box"><canvas id="c-dist" aria-label="Distribución por grupo"></canvas>
+        <div class="chart-box priv"><canvas id="c-dist" aria-label="Distribución por grupo"></canvas>
           <div class="donut-center"><span>Total</span><strong class="money num">${eur0.format(T)}</strong></div>
         </div>
         <ul class="legend">
           ${Object.entries(groupTotals).map(([g,val])=>`
             <li><span class="dot" style="background:${GROUP_COLORS[g]}"></span><span>${g}</span>
-            <span class="money num">${fmt(val)}</span><span class="pct num">${(val/T*100).toLocaleString('es-ES',{maximumFractionDigits:1})} %</span></li>`).join('')}
+            <span class="money num">${fmt(val)}</span><span class="pct num priv">${(val/T*100).toLocaleString('es-ES',{maximumFractionDigits:1})} %</span></li>`).join('')}
         </ul>
       </div>
     </article>
@@ -412,8 +424,10 @@ function renderDashboard(data){
       <div class="card-head"><h2>Variación mensual</h2><span class="label">Total, cierre de mes</span></div>
       <div class="chart-box sm money"><canvas id="c-month" aria-label="Variación del total por mes"></canvas></div>
       <ul class="list" style="margin-top:8px">
-        ${(()=>{ const last6=m.monthly.slice(-6); const avg=last6.reduce((a,x)=>a+x.delta,0)/(last6.length||1);
-          return `<li><div class="main"><strong>Media últimos 6 meses</strong><span>Incluye inversiones y traspasos</span></div><div class="amt money num ${avg>=0?'up':'down'}">${fmtSigned(avg)}</div></li>`; })()}
+        ${(()=>{ const last6=m.monthly.slice(-6), norm=last6.filter(x=>!x.extra), avg=norm.reduce((a,x)=>a+x.delta,0)/(norm.length||1);
+          const exts = m.monthly.slice(-12).filter(x=>x.extra);
+          return `<li><div class="main"><strong>Media últimos 6 meses</strong><span>${norm.length<last6.length?'Sin meses extraordinarios · ':''}Incluye inversiones y traspasos</span></div><div class="amt money num ${avg>=0?'up':'down'}">${fmtSigned(avg)}</div></li>`
+            + exts.map(x=>`<li><div class="main"><strong><span class="extra-swatch" aria-hidden="true"></span>Extraordinario · ${mShort.format(toDate(x.mes+'-15'))}</strong><span>Fuera de escala en el gráfico</span></div><div class="amt money num ${x.delta>=0?'up':'down'}">${fmtSigned(x.delta)}</div></li>`).join(''); })()}
       </ul>
     </article>
 
@@ -421,7 +435,7 @@ function renderDashboard(data){
       <div class="card-head"><h2>Movimientos</h2><span class="label">Cambio en liquidez</span></div>
       <ul class="list scroll">
         ${m.moves.filter(x=>x.notas).slice(0,30).map(x=>`
-          <li><div class="main"><strong title="${esc(x.notas)}">${esc(x.notas)}</strong><span>${dShort.format(toDate(x.fecha))}</span></div>
+          <li><div class="main"><strong class="priv"${priv?"":` title="${esc(x.notas)}"`}>${esc(x.notas)}</strong><span>${dShort.format(toDate(x.fecha))}</span></div>
           <div class="amt money num ${x.dLiq>=0?'up':''}">${fmtSigned(x.dLiq)}</div></li>`).join('') || '<li class="empty">Sin notas registradas.</li>'}
       </ul>
     </article>
@@ -439,7 +453,7 @@ function renderDashboard(data){
     </article>
   </section>
 
-  ${P ? `
+  ${SHOW_BUDGET && P ? `
   <section class="row row-2">
     <article class="card">
       ${sal ? `
@@ -483,6 +497,15 @@ function bind(){
 }
 
 /* ---------- Gráficos ---------- */
+// Trama diagonal para marcar barras extraordinarias
+function hatch(color){
+  const c = document.createElement('canvas'); c.width = c.height = 8;
+  const x = c.getContext('2d');
+  x.fillStyle = color+'26'; x.fillRect(0,0,8,8);
+  x.strokeStyle = color; x.lineWidth = 2;
+  x.beginPath(); x.moveTo(-2,10); x.lineTo(10,-2); x.moveTo(6,10); x.lineTo(10,6); x.moveTo(-2,2); x.lineTo(2,-2); x.stroke();
+  return x.createPattern(c,'repeat');
+}
 function drawCharts(m, groupTotals){
   charts.forEach(c=>c.destroy()); charts=[];
   if(!window.Chart) return;
@@ -526,15 +549,34 @@ function drawCharts(m, groupTotals){
 
   // Variación mensual (últimos 12)
   const mm = m.monthly.slice(-12);
+  // Escala: solo los meses normales. Los extraordinarios se recortan y llevan una flecha en el borde.
+  const normales = mm.filter(x=>!x.extra).map(x=>x.delta);
+  const hayExtra = mm.some(x=>x.extra) && normales.length;
+  const yMax = hayExtra ? Math.max(0, ...normales)*1.25 || 1 : undefined;
+  const yMin = hayExtra ? Math.min(0, ...normales)*1.25 : undefined;
+  const fueraDeEscala = {
+    id:'fueraDeEscala',
+    afterDatasetsDraw(chart){
+      const {ctx, chartArea:a} = chart, bars = chart.getDatasetMeta(0).data;
+      mm.forEach((x,i)=>{ if(!x.extra || !bars[i]) return;
+        const arriba = x.delta>0, bx = bars[i].x, y = arriba ? a.top+2 : a.bottom-2, s = arriba?1:-1;
+        ctx.save(); ctx.fillStyle = x.delta>=0 ? '#C6F432' : '#F2766B';
+        ctx.beginPath(); ctx.moveTo(bx-6, y+8*s); ctx.lineTo(bx, y); ctx.lineTo(bx+6, y+8*s); ctx.closePath(); ctx.fill(); ctx.restore();
+      });
+    }
+  };
   charts.push(new Chart(document.getElementById('c-month'),{
     type:'bar',
     data:{ labels: mm.map(x=>x.mes), datasets:[{ label:'Variación', data: mm.map(x=>x.delta),
-      backgroundColor: mm.map(x=> x.parcial ? 'rgba(198,244,50,.35)' : x.delta>=0 ? '#C6F432' : '#F2766B'),
+      backgroundColor: mm.map(x=> x.extra ? hatch(x.delta>=0 ? '#C6F432' : '#F2766B') : x.parcial ? 'rgba(198,244,50,.35)' : x.delta>=0 ? '#C6F432' : '#F2766B'),
+      borderColor: mm.map(x=> x.extra ? (x.delta>=0 ? '#C6F432' : '#F2766B') : 'transparent'),
+      borderWidth: mm.map(x=> x.extra ? 1.5 : 0),
       borderRadius:6, maxBarThickness:22 }]},
-    options:{ maintainAspectRatio:false,
-      plugins:{ legend:{display:false}, tooltip:{...tooltip, callbacks:{ title:i=>{ const x=mm[i[0].dataIndex]; return mShort.format(toDate(x.mes+'-15')) + (x.parcial?' (en curso)':'') }, label:c=>` ${fmtSigned(c.parsed.y)}` }} },
+    plugins:[fueraDeEscala],
+    options:{ maintainAspectRatio:false, layout:{ padding:{ top: hayExtra ? 4 : 0 } },
+      plugins:{ legend:{display:false}, tooltip:{...tooltip, callbacks:{ title:i=>{ const x=mm[i[0].dataIndex]; return mShort.format(toDate(x.mes+'-15')) + (x.parcial?' (en curso)':'') + (x.extra?' · extraordinario':'') }, label:c=>` ${fmtSigned(c.parsed.y)}` }} },
       scales:{ x:{ grid:{display:false}, ticks:{ maxRotation:0, autoSkip:true, maxTicksLimit:6, callback(v){ return mShort.format(toDate(this.getLabelForValue(v)+'-15')) } } },
-               y:{ grid, border:{display:false}, ticks:{ maxTicksLimit:5, callback:v=>eur0.format(v) } } } }
+               y:{ min:yMin, max:yMax, grid, border:{display:false}, ticks:{ maxTicksLimit:5, callback:v=>eur0.format(v) } } } }
   }));
 }
 

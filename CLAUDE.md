@@ -18,7 +18,7 @@ Hoja "Cuentas 2025-2026": una fila por fecha (snapshot de saldos). Hay filas vac
 A Fecha · C Cobee · E Revolut Cuenta · F Revolut Inversión · G Santander · H Wise · I TR Inversión · J TR Cuenta · L Deuda TDC · R Notas.
 La columna "Diferencia diaria" del Sheets **no se usa**: el dashboard calcula todo a partir de los saldos.
 
-Hoja "Presupuesto": columnas A (concepto) / B (monto). La fila "Salario" y el bloque entre "Gastos fijos" y "Total…".
+Hoja "Presupuesto": columnas A (concepto) / B (monto). La fila "Salario" y el bloque entre "Gastos fijos" y "Total…". **Oculta en la v1** (`SHOW_BUDGET = false`): el Apps Script la sigue leyendo, pero el dashboard no la muestra.
 
 ## Reglas de negocio
 | Concepto | Definición |
@@ -33,6 +33,7 @@ Hoja "Presupuesto": columnas A (concepto) / B (monto). La fila "Salario" y el bl
 | Variación 30 días | Valor actual frente al último snapshot con fecha ≤ (último − 30 días) |
 | Movimientos | Las notas de la fila N explican el cambio de liquidez entre la fila N y la N+1 |
 | Variación mensual | Total al cierre del mes − total al cierre del mes anterior |
+| Mes extraordinario | Automático: |variación| > 4 × la mediana de |variación| de los meses cerrados (mín. 1.000 € y 4 meses de historial). Constantes `EXTRA_*` en `index.html`. Se dibuja con trama y flecha, no define la escala del eje, no cuenta en la media de 6 meses y se lista bajo el gráfico |
 
 Moneda: solo EUR, en formato `es-ES` con separador de miles siempre (`useGrouping:'always'`).
 
@@ -43,7 +44,7 @@ Dark UI con acento lima, inspirada en dashboards fintech:
 - Card "Total" destacada con fondo lima. El resto, sobre `--surface`.
 - Responsive: 3 columnas (Total | Liquidez | Inversión y Ahorro apiladas) en escritorio, 2 en tablet, 1 en móvil (≤560px).
 - Accesibilidad: foco visible, `aria-label` en los botones de icono, `prefers-reduced-motion`, contraste AA.
-- Modo privado (icono de ojo): difumina todo lo que tenga la clase `.money`.
+- Modo privado (icono de ojo): difumina `.money` (importes) y `.priv` (lo que delata importes sin serlo: porcentajes, flechas de tendencia, barras de proporción, donut y notas de movimientos). Todo dato nuevo sensible debe llevar una de las dos clases.
 
 ## Cómo trabajar conmigo
 - Soy Product & Systems Designer. Háblame en español (de Venezuela), de forma directa y técnica.
@@ -53,5 +54,6 @@ Dark UI con acento lima, inspirada en dashboards fintech:
 
 ## Backlog
 - [x] Desplegar en GitHub Pages y conectar el Apps Script real (publicado bajo el dominio del portfolio, opción A: la URL no es secreta, la protección es el token)
-- [ ] Variación mensual: un ingreso extraordinario aplasta la escala del gráfico (el mock lo reproduce en marzo). Decidir si se limita el eje o se marca como extraordinario
+- [x] Variación mensual: el ingreso extraordinario aplastaba la escala → se marca como mes extraordinario (ver Reglas de negocio)
+- [ ] Presupuesto: separar "Gastos fijos" de "Aportes a ahorro/inversión" (hoy TR Cuenta y TR Inversión cuentan como gasto) antes de volver a mostrarlo
 - [ ] v2: "Añadir snapshot" desde el móvil (solo agregar filas, nunca editar). Requiere repensar la seguridad del endpoint
