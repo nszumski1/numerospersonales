@@ -1,0 +1,6 @@
+# Nunca subir datos reales ni capturas con importes
+*.json
+!manifest.json
+!*.example.json
+capturas/
+.DS_Store

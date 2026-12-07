@@ -1,0 +1,44 @@
+{
+  "_aviso": "Datos 100 % inventados para desarrollo local (?mock). No pongas aquí datos reales.",
+  "actualizado": "2026-12-07T10:00:00.000Z",
+  "cuentas": [
+    { "fecha": "2025-11-01", "cobee": 0, "revolut": 1200.00, "revolutInv": 3000.00, "santander": 800.00, "wise": 300.00, "trInv": 5000.00, "trCuenta": 4000.00, "deudaTdc": 250.00, "notas": "Nómina noviembre" },
+    { "fecha": "2025-11-15", "cobee": 0, "revolut": 900.00, "revolutInv": 3000.00, "santander": 650.00, "wise": 300.00, "trInv": 5100.00, "trCuenta": 4000.00, "deudaTdc": 420.00, "notas": "Alquiler y supermercado" },
+    { "fecha": "2025-12-01", "cobee": 0, "revolut": 2100.00, "revolutInv": 3050.00, "santander": 700.00, "wise": 280.00, "trInv": 5200.00, "trCuenta": 4100.00, "deudaTdc": 180.00, "notas": "Nómina diciembre" },
+    { "fecha": "2025-12-15", "cobee": 0, "revolut": 1500.00, "revolutInv": 3050.00, "santander": 520.00, "wise": 280.00, "trInv": 5350.00, "trCuenta": 4100.00, "deudaTdc": 610.00, "notas": "Regalos de Navidad" },
+    { "fecha": "2026-01-02", "cobee": 0, "revolut": 2600.00, "revolutInv": 3080.00, "santander": 600.00, "wise": 250.00, "trInv": 5400.00, "trCuenta": 4300.00, "deudaTdc": 90.00, "notas": "Nómina + paga extra" },
+    { "fecha": "2026-01-16", "cobee": 0, "revolut": 1300.00, "revolutInv": 3100.00, "santander": 480.00, "wise": 250.00, "trInv": 5900.00, "trCuenta": 4300.00, "deudaTdc": 350.00, "notas": "Aportación extra a ETFs" },
+    { "fecha": "2026-02-01", "cobee": 0, "revolut": 2200.00, "revolutInv": 3100.00, "santander": 550.00, "wise": 240.00, "trInv": 5850.00, "trCuenta": 4400.00, "deudaTdc": 200.00, "notas": "Nómina febrero" },
+    { "fecha": "2026-02-15", "cobee": 0, "revolut": 1700.00, "revolutInv": 3120.00, "santander": 500.00, "wise": 240.00, "trInv": 5950.00, "trCuenta": 4400.00, "deudaTdc": 300.00, "notas": "Venta de la moto (ingreso extraordinario)" },
+    { "fecha": "2026-03-01", "cobee": 0, "revolut": 2400.00, "revolutInv": 3150.00, "santander": 600.00, "wise": 230.00, "trInv": 6000.00, "trCuenta": 12400.00, "deudaTdc": 150.00, "notas": "Nómina marzo" },
+    { "fecha": "2026-03-15", "cobee": 0, "revolut": 1600.00, "revolutInv": 3150.00, "santander": 500.00, "wise": 230.00, "trInv": 6100.00, "trCuenta": 12450.00, "deudaTdc": 400.00, "notas": "Seguro del coche" },
+    { "fecha": "2026-04-01", "cobee": 0, "revolut": 2300.00, "revolutInv": 3180.00, "santander": 620.00, "wise": 220.00, "trInv": 6050.00, "trCuenta": 12500.00, "deudaTdc": 120.00, "notas": "Nómina abril" },
+    { "fecha": "2026-04-15", "cobee": 0, "revolut": 1750.00, "revolutInv": 3180.00, "santander": 540.00, "wise": 220.00, "trInv": 6200.00, "trCuenta": 12500.00, "deudaTdc": 330.00, "notas": "" },
+    { "fecha": "2026-05-01", "cobee": 0, "revolut": 2450.00, "revolutInv": 3200.00, "santander": 610.00, "wise": 210.00, "trInv": 6300.00, "trCuenta": 12600.00, "deudaTdc": 180.00, "notas": "Nómina mayo" },
+    { "fecha": "2026-05-15", "cobee": 0, "revolut": 1500.00, "revolutInv": 3200.00, "santander": 480.00, "wise": 210.00, "trInv": 6450.00, "trCuenta": 12600.00, "deudaTdc": 520.00, "notas": "Viaje a Lisboa" },
+    { "fecha": "2026-06-01", "cobee": 0, "revolut": 2350.00, "revolutInv": 3220.00, "santander": 590.00, "wise": 400.00, "trInv": 6400.00, "trCuenta": 12700.00, "deudaTdc": 140.00, "notas": "Nómina junio" },
+    { "fecha": "2026-06-15", "cobee": 0, "revolut": 1800.00, "revolutInv": 3220.00, "santander": 560.00, "wise": 400.00, "trInv": 6600.00, "trCuenta": 12700.00, "deudaTdc": 260.00, "notas": "Cambio de divisa en Wise" },
+    { "fecha": "2026-07-01", "cobee": 0, "revolut": 3200.00, "revolutInv": 3250.00, "santander": 650.00, "wise": 380.00, "trInv": 6700.00, "trCuenta": 12800.00, "deudaTdc": 90.00, "notas": "Nómina + paga extra de verano" },
+    { "fecha": "2026-07-15", "cobee": 0, "revolut": 1400.00, "revolutInv": 3250.00, "santander": 480.00, "wise": 380.00, "trInv": 6650.00, "trCuenta": 12800.00, "deudaTdc": 700.00, "notas": "Vacaciones" },
+    { "fecha": "2026-08-01", "cobee": 0, "revolut": 2200.00, "revolutInv": 3270.00, "santander": 560.00, "wise": 360.00, "trInv": 6800.00, "trCuenta": 12900.00, "deudaTdc": 210.00, "notas": "Nómina agosto" },
+    { "fecha": "2026-08-16", "cobee": 0, "revolut": 1650.00, "revolutInv": 3270.00, "santander": 500.00, "wise": 360.00, "trInv": 6900.00, "trCuenta": 12900.00, "deudaTdc": 310.00, "notas": "" },
+    { "fecha": "2026-09-01", "cobee": 0, "revolut": 2300.00, "revolutInv": 3290.00, "santander": 600.00, "wise": 350.00, "trInv": 6750.00, "trCuenta": 13000.00, "deudaTdc": 160.00, "notas": "Nómina septiembre" },
+    { "fecha": "2026-09-15", "cobee": 0, "revolut": 1700.00, "revolutInv": 3290.00, "santander": 530.00, "wise": 350.00, "trInv": 6950.00, "trCuenta": 13000.00, "deudaTdc": 380.00, "notas": "Matrícula de un curso" },
+    { "fecha": "2026-10-01", "cobee": 0, "revolut": 2250.00, "revolutInv": 3310.00, "santander": 590.00, "wise": 340.00, "trInv": 7100.00, "trCuenta": 13100.00, "deudaTdc": 150.00, "notas": "Nómina octubre" },
+    { "fecha": "2026-10-15", "cobee": 0, "revolut": 1850.00, "revolutInv": 3310.00, "santander": 520.00, "wise": 340.00, "trInv": 7200.00, "trCuenta": 13100.00, "deudaTdc": 290.00, "notas": "" },
+    { "fecha": "2026-11-02", "cobee": 0, "revolut": 2400.00, "revolutInv": 3330.00, "santander": 610.00, "wise": 330.00, "trInv": 7350.00, "trCuenta": 13200.00, "deudaTdc": 170.00, "notas": "Nómina noviembre" },
+    { "fecha": "2026-11-16", "cobee": 0, "revolut": 1750.00, "revolutInv": 3330.00, "santander": 500.00, "wise": 330.00, "trInv": 7300.00, "trCuenta": 13200.00, "deudaTdc": 450.00, "notas": "Compras de Black Friday" },
+    { "fecha": "2026-12-01", "cobee": 120.00, "revolut": 2350.00, "revolutInv": 3350.00, "santander": 600.00, "wise": 320.00, "trInv": 7500.00, "trCuenta": 13300.00, "deudaTdc": 130.00, "notas": "Nómina diciembre" }
+  ],
+  "presupuesto": {
+    "salario": 2400.00,
+    "fijos": [
+      { "concepto": "Alquiler", "monto": 850.00 },
+      { "concepto": "Suministros", "monto": 120.00 },
+      { "concepto": "Internet y móvil", "monto": 45.00 },
+      { "concepto": "Transporte", "monto": 55.00 },
+      { "concepto": "Gimnasio", "monto": 40.00 },
+      { "concepto": "Suscripciones", "monto": 28.97 }
+    ]
+  }
+}
